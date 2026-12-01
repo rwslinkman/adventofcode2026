@@ -6,9 +6,6 @@ import nl.rwslinkman.adventofcode2026.Puzzle
 @Puzzle("day01/input.txt")
 object Day01: AdventChallenge {
 
-    private const val LEFT = 'L'
-    private const val RIGHT = 'R'
-
     override fun part1(inputString: String): Any {
         val parts = inputString.lines().map { it.toLong() }
         val map = parts.groupingBy { it }.eachCount()
