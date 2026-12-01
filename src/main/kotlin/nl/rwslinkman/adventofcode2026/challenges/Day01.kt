@@ -13,17 +13,17 @@ object Day01: AdventChallenge {
         val parts = inputString.lines().map { it.toLong() }
         val map = parts.groupingBy { it }.eachCount()
 
-        val mostCommonTree = map.entries.sortedBy { it.value }.takeLast(3)
+        val mostCommonThree = map.entries.sortedBy { it.value }.takeLast(3)
 
-        return mostCommonTree.fold(1L) { acc, m -> acc * m.key }
+        return mostCommonThree.fold(1L) { acc, m -> acc * m.key }
     }
 
     override fun part2(inputString: String): Any {
         val parts = inputString.lines().map { it.toLong() }
         val map = parts.groupingBy { it }.eachCount()
 
-        val mostCommonTree = map.entries.sortedBy { it.value }.take(3)
+        val leastCommonThree = map.entries.sortedBy { it.value }.take(3)
 
-        return mostCommonTree.fold(1L) { acc, m -> acc * m.key }
+        return leastCommonThree.fold(1L) { acc, m -> acc * m.key }
     }
 }
